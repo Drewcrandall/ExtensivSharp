@@ -159,8 +159,8 @@ metadata only.
 | `GET_PurchaseOrders` | Retrieve purchase orders |
 | `GET_Receivers` | Get receiver records |
 | `GET_ReceiverItems` | Get items on a receiver |
-| `GET_ReceiveItems` | Get received items |
-| `PUT_Shaker` | Update inventory track-by details (lot number, serial number, expiration date) |
+| `GET_ReceiveItems` | Get received items by serial number or by receive item id |
+| `PUT_Shaker` | Update inventory track-by details (lot number, serial number, expiration date, saved elements) |
 
 ### Packing and Shipping
 | Class | Description |

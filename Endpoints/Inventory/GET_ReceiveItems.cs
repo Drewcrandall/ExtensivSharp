@@ -22,6 +22,12 @@ namespace ExtensivSharp.Endpoints.Inventory
         /// call via <c>serialNumber=in=(...)</c> and <see cref="RqlFilter"/> is ignored.
         /// </summary>
         public List<string>? SerialNumbers { get; set; }
+        /// <summary>
+        /// Optional lookup by receive item id, searched in one call via
+        /// <c>readOnly.receiveItemId=in=(...)</c>. Takes precedence over <see cref="SerialNumbers"/>
+        /// and <see cref="RqlFilter"/>, which are ignored when it is set.
+        /// </summary>
+        public List<int>? ReceiveItemIds { get; set; }
         public string? Sort { get; set; }
         public ReceiveItemChildren Detail { get; set; } = ReceiveItemChildren.None;
         public bool? IncludeInventoryLevels { get; set; }
@@ -36,7 +42,11 @@ namespace ExtensivSharp.Endpoints.Inventory
             if (PageNumber.HasValue)
                 query.Add($"pgnum={PageNumber.Value}");
 
-            if (SerialNumbers != null && SerialNumbers.Count > 0)
+            if (ReceiveItemIds != null && ReceiveItemIds.Count > 0)
+                query.Add($"rql={Uri.EscapeDataString(new RqlQueryBuilder()
+                                                        .In("readOnly.receiveItemId", ReceiveItemIds.Select(id => id.ToString()).ToArray())
+                                                        .Build())}");
+            else if (SerialNumbers != null && SerialNumbers.Count > 0)
                 query.Add($"rql={Uri.EscapeDataString(new RqlQueryBuilder()
                                                         .In("serialNumber", SerialNumbers.ToArray())
                                                         .Build())}");
